@@ -42,23 +42,46 @@ jobs:
 
           const pkgPath = 'package.json';
           const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
-          const currentVersion = pkg.version || '2.0.0';
-          const baseMatch = currentVersion.match(/^(\d+)\.(\d+)\.(\d+)/);
-          let [major, minor, patch] = baseMatch
-            ? baseMatch.slice(1, 4).map(Number)
-            : [2, 0, 0];
+          const parseVer = (v) => {
+            const m = String(v || '').trim().replace(/^v/i, '').match(/^(\d+)\.(\d+)\.(\d+)/);
+            return m ? m.slice(1, 4).map(Number) : null;
+          };
+          const cmpVer = (a, b) => {
+            for (let i = 0; i < 3; i++) {
+              if (a[i] !== b[i]) return a[i] - b[i];
+            }
+            return 0;
+          };
 
           let lastTag = '';
           let logRange = 'HEAD~1..HEAD';
           try {
-            lastTag = execFileSync('git', ['describe', '--tags', '--abbrev=0'], {
+            const allTags = execFileSync('git', ['tag', '--list', 'v*', '--sort=-v:refname'], {
               stdio: ['ignore', 'pipe', 'ignore'],
               encoding: 'utf8'
-            }).trim();
-            if (lastTag) logRange = `${lastTag}..HEAD`;
+            }).split(/\r?\n/).map(t => t.trim()).filter(t => parseVer(t));
+            if (allTags.length > 0) {
+              lastTag = allTags[0];
+              let baseRef = lastTag;
+              try {
+                const mergeBase = execFileSync('git', ['merge-base', lastTag, 'HEAD'], {
+                  stdio: ['ignore', 'pipe', 'ignore'],
+                  encoding: 'utf8'
+                }).trim();
+                if (mergeBase) baseRef = mergeBase;
+              } catch {
+                // fallback to lastTag
+              }
+              logRange = `${baseRef}..HEAD`;
+            }
           } catch {
             // No tag yet
           }
+
+          const pkgVer = parseVer(pkg.version) || [1, 0, 0];
+          const tagVer = lastTag ? parseVer(lastTag) : null;
+          let [major, minor, patch] = (tagVer && cmpVer(tagVer, pkgVer) > 0) ? tagVer : pkgVer;
+          const currentVersion = `${major}.${minor}.${patch}`;
 
           let rawLog = '';
           try {
