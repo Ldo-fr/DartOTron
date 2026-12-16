@@ -10,7 +10,7 @@
 
 [![Version](https://img.shields.io/github/v/release/Ldo-fr/DartOTron?include_prereleases&color=00ff87&label=version)](https://github.com/Ldo-fr/DartOTron/releases)
 [![Node.js](https://img.shields.io/badge/Node.js-22.5%2B%20%7C%2024%2B-339933.svg)](https://nodejs.org/)
-[![Tests](https://img.shields.io/badge/tests-228%20passed%20(100%25)-brightgreen.svg)]()
+[![Tests](https://img.shields.io/badge/tests-229%20passed%20(100%25)-brightgreen.svg)]()
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
 Système de borne de fléchettes électronique **100 % Open-Source et Open-Hardware** conçu **sans aucune dépendance npm** (ES Modules natifs Node.js, `node:sqlite`, Web Components W3C Light DOM et Design Tokens CSS Level 4), pensé pour **Raspberry Pi**, écrans tactiles, téléviseurs et matrices de cibles **Arduino USB**.

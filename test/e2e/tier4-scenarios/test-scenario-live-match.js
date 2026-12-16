@@ -53,4 +53,14 @@ describeSuite('Tier 4 - Scenario 3: Live Match Flow & Scoreboard Rendering', { t
     assert.equal(forbidden.length, 0, `MatchController still contains static inline styles: ${forbidden.map(f => f.match).join(', ')}`);
   });
 
+  suite.test('S3.6: Finished view bottom action bar (#btn-back-lobby, #btn-rematch) is not hidden by body.in-match-mode', { featureId: 15, milestone: 'M3' }, () => {
+    const footerCss = fs.readFileSync(path.join(PUBLIC_DIR, 'css', 'layout', 'footer.css'), 'utf-8');
+    const html = fs.readFileSync(path.join(PUBLIC_DIR, 'index.html'), 'utf-8');
+
+    assert.match(html, /id=["']btn-back-lobby["']/, 'Finished view must have Main Menu button');
+    assert.match(html, /id=["']btn-rematch["']/, 'Finished view must have Rematch button');
+    assert.doesNotMatch(footerCss, /body\.in-match-mode\s+&\s*\{/, 'footer.css must not hide all .stitch-footer-bar in body.in-match-mode');
+    assert.match(footerCss, /body\.in-match-mode\s+&\.lobby-footer-bar\s*\{/, 'footer.css should only hide .lobby-footer-bar during in-match-mode');
+  });
+
 });

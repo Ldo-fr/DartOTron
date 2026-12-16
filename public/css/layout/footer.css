@@ -27,7 +27,7 @@
   border-radius: 0;
   box-sizing: border-box;
 
-  body.in-match-mode & {
+  body.in-match-mode &.lobby-footer-bar {
     display: none !important;
   }
 
