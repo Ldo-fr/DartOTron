@@ -109,7 +109,7 @@ dartotron/
 │   └── games/                              # 6 modules de jeux (Ho_One, Cricket, 321_Zlip, Kinito, By_Fives, Practice)
 ├── test/                                   # Pilier 6 : Banc de tests automatisés (Unitaires + E2E 4 Tiers)
 │   ├── test-games.js                       # 41 tests unitaires et d'intégration moteur/BDD/HTTP/Auto-Update
-│   └── e2e/                                # 187 tests E2E d'architecture CSS, Web Components et scénarios
+│   └── e2e/                                # 188 tests E2E d'architecture CSS, Web Components et scénarios
 ├── sounds/                                 # Effets sonores MP3/WAV servis par /sounds/*
 ├── LICENSE                                 # Licence GNU GPL v3.0
 ├── package.json                            # Manifeste Node.js et scripts d'exploitation
